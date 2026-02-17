@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keto vs. Vegan: Find Your Perfect Path</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #27ae60;
+            --bg: #f9f9f9;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 20px; }
+        #quiz-container { background: white; max-width: 600px; width: 100%; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+        .question-img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
+        .option-btn { display: block; width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #ddd; border-radius: 8px; background: white; cursor: pointer; transition: 0.3s; font-size: 16px; }
+        .option-btn:hover { border-color: var(--accent); background: #f0fff4; }
+        #result { display: none; }
+        .affiliate-link { display: inline-block; margin-top: 20px; padding: 12px 25px; background: var(--accent); color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .progress { font-size: 12px; color: #888; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <div id="quiz-content">
+        <div class="progress" id="progress">Question 1 of 5</div>
+        <img id="q-image" class="question-img" src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80" alt="Cooking">
+        <h2 id="question-text">How do you feel about eating meat and dairy?</h2>
+        <div id="options">
+            <button class="option-btn" onclick="answer(0)">I love them and want them in my daily meals.</button>
+            <button class="option-btn" onclick="answer(1)">I prefer to avoid animal products entirely.</button>
+        </div>
+    </div>
+
+    <div id="result">
+        <h2>Your Personalized Recommendation:</h2>
+        <p id="recommendation-text"></p>
+        <p style="font-style: italic; font-size: 0.9em; color: #666;">To help you get started, we found a highly-rated resource that matches your profile perfectly:</p>
+        <a id="affiliate-btn" href="#" target="_blank" class="affiliate-link">View Your Starter Guide</a>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "How do you feel about eating meat and dairy?",
+            img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80",
+            options: [
+                { text: "I love them and want them in my daily meals.", keto: 1, vegan: 0 },
+                { text: "I prefer to avoid animal products entirely.", keto: 0, vegan: 1 }
+            ]
+        },
+        {
+            q: "What is your main health goal?",
+            img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80",
+            options: [
+                { text: "Rapid weight loss and sugar craving control.", keto: 1, vegan: 0 },
+                { text: "Long-term detox and ethical eating.", keto: 0, vegan: 1 }
+            ]
+        },
+        {
+            q: "How do you feel about high-carb foods (Bread, Pasta, Potatoes)?",
+            img: "https://images.unsplash.com/photo-1551462147-37885acc3c41?auto=format&fit=crop&w=600&q=80",
+            options: [
+                { text: "I can easily give them up for better energy.", keto: 1, vegan: 0 },
+                { text: "They are a staple I don't want to live without.", keto: 0, vegan: 1 }
+            ]
+        },
+        {
+            q: "Which lunch sounds more appealing?",
+            img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80",
+            options: [
+                { text: "Steak with buttered broccoli and avocado.", keto: 1, vegan: 0 },
+                { text: "A colorful chickpea salad with quinoa and lemon tahini.", keto: 0, vegan: 1 }
+            ]
+        },
+        {
+            q: "How do you like to track your food?",
+            img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=600&q=80",
+            options: [
+                { text: "I don't mind counting macronutrients (Fats/Proteins).", keto: 1, vegan: 0 },
+                { text: "I prefer focusing on whole, plant-based ingredients.", keto: 0, vegan: 1 }
+            ]
+        }
+    ];
+
+    let currentQ = 0;
+    let ketoScore = 0;
+    let veganScore = 0;
+
+    function answer(idx) {
+        ketoScore += questions[currentQ].options[idx].keto;
+        veganScore += questions[currentQ].options[idx].vegan;
+        
+        currentQ++;
+        if(currentQ < questions.length) {
+            updateQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function updateQuestion() {
+        document.getElementById('progress').innerText = `Question ${currentQ + 1} of ${questions.length}`;
+        document.getElementById('q-image').src = questions[currentQ].img;
+        document.getElementById('question-text').innerText = questions[currentQ].q;
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = '';
+        questions[currentQ].options.forEach((opt, i) => {
+            optionsDiv.innerHTML += `<button class="option-btn" onclick="answer(${i})">${opt.text}</button>`;
+        });
+    }
+
+    function showResult() {
+        document.getElementById('quiz-content').style.display = 'none';
+        const resultDiv = document.getElementById('result');
+        const recText = document.getElementById('recommendation-text');
+        const affBtn = document.getElementById('affiliate-btn');
+        resultDiv.style.display = 'block';
+
+        if(ketoScore > veganScore) {
+            recText.innerHTML = "<strong>The Ketogenic Diet!</strong><br>Your body thrives on fats for fuel. You prefer satisfying, savory meals and are ready to crush your weight loss goals by entering ketosis.";
+            affBtn.href = "https://www.digistore24.com/redir/613394/kunist/";
+            affBtn.innerText = "Get Your Custom Keto Plan";
+        } else {
+            recText.innerHTML = "<strong>The Vegan Lifestyle!</strong><br>You value plant-based nutrition, ethical choices, and long-term vitality. A high-fiber, plant-powered diet is your best match.";
+            affBtn.href = "https://www.digistore24.com/redir/550988/kunist/";
+            affBtn.innerText = "Explore Vegan Nutritional Secrets";
+        }
+    }
+</script>
+
+</body>
+</html>
